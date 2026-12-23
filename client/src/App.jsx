@@ -1,44 +1,25 @@
-import { useState } from 'react'
-import site from './config/site'
-import { isDark, setDark } from './lib/theme'
-import Button from './components/ui/Button'
-import Card from './components/ui/Card'
-import Section from './components/ui/Section'
+import { Route, Routes, useLocation } from 'react-router-dom'
+import SmoothScroll from './components/effects/SmoothScroll'
+import CursorGlow from './components/effects/CursorGlow'
+import PageTransition from './components/effects/PageTransition'
+import Preview from './pages/Preview'
+import WipeDemo from './pages/WipeDemo'
 
-// Phase 1: a design-system preview page. Real pages and routes arrive in Phase 2.
+// Phase 1 preview. Real pages and routes arrive in Phase 2.
 export default function App() {
-  const [dark, setDarkState] = useState(isDark())
-
-  const toggleDark = () => {
-    setDark(!dark)
-    setDarkState(!dark)
-  }
+  const location = useLocation()
 
   return (
-    <main>
-      <Section eyebrow="Design system" title={site.name} subtitle={site.tagline}>
-        <div className="flex flex-wrap justify-center gap-4">
-          <Button>Primary</Button>
-          <Button variant="outline">Outline</Button>
-          <Button variant="ghost">Ghost</Button>
-          <Button onClick={toggleDark}>{dark ? 'Light mode' : 'Dark mode'}</Button>
-        </div>
-      </Section>
-
-      <Section title="Cards" subtitle="Rounded corners, soft shadows, gentle hover lift.">
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {['Buff Momo', 'Dal Bhat Thali', 'Newari Khaja Set'].map((name) => (
-            <Card key={name} hover className="p-6">
-              <span className="rounded-full bg-secondary px-3 py-1 text-xs font-semibold">
-                Sample
-              </span>
-              <h3 className="mt-4 text-xl font-semibold">{name}</h3>
-              <p className="mt-2 text-muted">A short description of the dish goes here.</p>
-              <p className="mt-4 font-semibold text-accent">{site.currency.symbol} 350</p>
-            </Card>
-          ))}
-        </div>
-      </Section>
-    </main>
+    <>
+      <SmoothScroll />
+      <CursorGlow />
+      <PageTransition>
+        {/* Routes gets the location so the old page stays visible while it wipes out */}
+        <Routes location={location}>
+          <Route path="/" element={<Preview />} />
+          <Route path="/wipe-demo" element={<WipeDemo />} />
+        </Routes>
+      </PageTransition>
+    </>
   )
 }

@@ -3,7 +3,7 @@
 Full-stack restaurant website (modern Nepali/Himalayan cuisine).
 React + Vite + Tailwind + Framer Motion on the front, Node + Express + SQLite on the back.
 
-> Work in progress: built phase by phase. Currently: **Phase 1 (setup + design system)**.
+> Work in progress: built phase by phase. Currently: **Phase 1 (setup + design system, "Midnight Ember" dark-first)**.
 
 ## Run the client (development)
 
@@ -18,7 +18,7 @@ Open http://localhost:5173
 ## Change name, colors, and content
 
 Edit `client/src/config/site.js`. Restaurant name, contact details, opening hours,
-and both light/dark color palettes live there.
+photos, marquee words, and both dark/light color palettes live there. Dark is the default theme.
 
 ## Folder structure
 

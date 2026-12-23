@@ -13,21 +13,20 @@ function toCssVars(palette) {
 }
 
 // Writes the colors from site.js into the page as CSS variables.
+// Dark is the default; a visitor's saved choice wins.
 export function applyTheme() {
-  const css = `:root{${toCssVars(site.colors.light)}}.dark{${toCssVars(site.colors.dark)}}`
+  const css = `:root,.dark{${toCssVars(site.colors.dark)}}:root:not(.dark){${toCssVars(site.colors.light)}}`
   const style = document.createElement('style')
   style.id = 'site-theme'
   style.textContent = css
   document.head.appendChild(style)
 
-  // Use the saved choice, otherwise the visitor's system preference.
-  const saved = localStorage.getItem(STORAGE_KEY)
-  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-  setDark(saved ? saved === 'dark' : prefersDark)
+  setDark(localStorage.getItem(STORAGE_KEY) !== 'light')
 }
 
 export function setDark(isDark) {
   document.documentElement.classList.toggle('dark', isDark)
+  document.documentElement.style.colorScheme = isDark ? 'dark' : 'light'
   localStorage.setItem(STORAGE_KEY, isDark ? 'dark' : 'light')
 }
 
