@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion'
-import { img } from '../../lib/images'
+import { photo } from '../../lib/images'
 
 /**
  * Image that moves slower than the page while you scroll (parallax).
@@ -26,7 +26,7 @@ export default function Parallax({
   return (
     <div ref={ref} className={`relative overflow-hidden ${className}`}>
       <motion.img
-        src={img(src, width)}
+        src={photo(src, width)}
         alt={alt}
         loading={priority ? 'eager' : 'lazy'}
         style={{ y }}

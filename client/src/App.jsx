@@ -2,24 +2,37 @@ import { Route, Routes, useLocation } from 'react-router-dom'
 import SmoothScroll from './components/effects/SmoothScroll'
 import CursorGlow from './components/effects/CursorGlow'
 import PageTransition from './components/effects/PageTransition'
-import Preview from './pages/Preview'
-import WipeDemo from './pages/WipeDemo'
+import Navbar from './components/layout/Navbar'
+import Footer from './components/layout/Footer'
+import ErrorBoundary from './components/layout/ErrorBoundary'
+import Home from './pages/Home'
+import Menu from './pages/Menu'
+import Reserve from './pages/Reserve'
+import About from './pages/About'
+import Gallery from './pages/Gallery'
+import Contact from './pages/Contact'
+import NotFound from './pages/NotFound'
 
-// Phase 1 preview. Real pages and routes arrive in Phase 2.
 export default function App() {
   const location = useLocation()
 
   return (
-    <>
+    <ErrorBoundary>
       <SmoothScroll />
       <CursorGlow />
+      <Navbar />
       <PageTransition>
-        {/* Routes gets the location so the old page stays visible while it wipes out */}
         <Routes location={location}>
-          <Route path="/" element={<Preview />} />
-          <Route path="/wipe-demo" element={<WipeDemo />} />
+          <Route path="/" element={<Home />} />
+          <Route path="/menu" element={<Menu />} />
+          <Route path="/reserve" element={<Reserve />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/gallery" element={<Gallery />} />
+          <Route path="/contact" element={<Contact />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
+        <Footer />
       </PageTransition>
-    </>
+    </ErrorBoundary>
   )
 }

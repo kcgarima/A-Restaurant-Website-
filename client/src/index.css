@@ -40,6 +40,20 @@
 }
 
 @layer utilities {
+  /* Page side padding that grows with the screen */
+  .gutter {
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 40rem) {
+    .gutter {
+      padding-inline: 2.5rem;
+    }
+  }
+  @media (min-width: 64rem) {
+    .gutter {
+      padding-inline: 4rem;
+    }
+  }
   /* Big outlined numbers/words */
   .text-outline {
     color: transparent;

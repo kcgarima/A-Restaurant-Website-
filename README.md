@@ -1,31 +1,33 @@
 # THE FIVE HEART HOTEL
 
-Full-stack restaurant website (modern Nepali/Himalayan cuisine).
-React + Vite + Tailwind + Framer Motion on the front, Node + Express + SQLite on the back.
+Frontend-only restaurant website (modern Nepali/Himalayan cuisine) with the "Midnight Ember" dark-first design.
+React + Vite + Tailwind + Framer Motion + React Router + zod. No backend, admin panel or database yet.
 
-> Work in progress: built phase by phase. Currently: **Phase 1 (setup + design system, "Midnight Ember" dark-first)**.
-
-## Run the client (development)
+## Run
 
 ```bash
 cd client
 npm install
-npm run dev
+npm run dev      # http://localhost:5173
+npm run build    # production build in client/dist
+npm run lint
 ```
 
-Open http://localhost:5173
+## Pages
 
-## Change name, colors, and content
+Home, Menu (categories, search, filters), Reserve, About, Gallery (lightbox), Contact, 404.
+Reservations and contact messages open WhatsApp or your email app with the details prefilled.
 
-Edit `client/src/config/site.js`. Restaurant name, contact details, opening hours,
-photos, marquee words, and both dark/light color palettes live there. Dark is the default theme.
+## Edit your content
+
+- `client/src/data/menu.js` - categories and dishes (name, price, veg, spice, photo).
+- `client/src/config/site.js` - name, phone, WhatsApp number, email, address, hours, photos, copy, colours.
+- Before deploying, change the placeholders: contact details, `site.url`, and the domain in `client/public/sitemap.xml` and `robots.txt`.
 
 ## Folder structure
 
 ```
 client/   React app
-server/   Express API (added in Phase 3); uploads/ is git-ignored
-.env.example   Copy to .env (never commit .env)
+server/   reserved for a future API (uploads/ is git-ignored)
+.env.example
 ```
-
-(Full README with setup, env variables and deployment is completed in Phase 9.)
