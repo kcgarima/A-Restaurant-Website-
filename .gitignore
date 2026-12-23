@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Secrets - never commit these
+.env
+.env.*
+!.env.example
+
+# Uploaded images and local database
+server/uploads/
+*.db
+*.db-journal
+
+# Build output and logs
+dist/
+build/
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/

@@ -1,0 +1,47 @@
+@import 'tailwindcss';
+
+/* Dark mode is switched by adding the "dark" class to <html>. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Design tokens. The --c-* variables are filled from src/config/site.js. */
+@theme inline {
+  --color-bg: var(--c-bg);
+  --color-surface: var(--c-surface);
+  --color-ink: var(--c-ink);
+  --color-muted: var(--c-muted);
+  --color-accent: var(--c-accent);
+  --color-accent-hover: var(--c-accent-hover);
+  --color-accent-contrast: var(--c-accent-contrast);
+  --color-secondary: var(--c-secondary);
+  --color-line: var(--c-line);
+
+  --font-heading: 'Playfair Display', Georgia, serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+
+  --shadow-soft: 0 4px 24px -8px rgb(43 38 35 / 0.15);
+  --shadow-lift: 0 16px 40px -12px rgb(43 38 35 / 0.25);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-bg font-body text-ink antialiased;
+    transition: background-color 0.3s, color 0.3s;
+  }
+  h1, h2, h3, h4 {
+    @apply font-heading;
+  }
+  /* Visible focus ring for keyboard users */
+  :focus-visible {
+    outline: 3px solid var(--c-accent);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
